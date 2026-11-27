@@ -5,6 +5,7 @@ const P = window.PROGRAM;
 const DAYS = P.DAYS, PH = P.PH;
 const TRAIN_DAYS = DAYS.filter(d => d.items && !d.optional).map(d => d.id); // 5 planned per week
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const view = document.getElementById("view");
 
 /* ---------- storage ---------- */
@@ -23,6 +24,7 @@ function parseISO(s){ const p = String(s).split("-"); return new Date(+p[0], +p[
 function start(){ const d = parseISO(data.settings.startDate || "2026-09-28"); return isNaN(d) ? parseISO("2026-09-28") : d; }
 function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate()+n); return x; }
 function fmt(d){ return MON[d.getMonth()]+" "+d.getDate(); }
+function wday(d){ return WD[d.getDay()]; } // real weekday, so labels stay right after the start date moves
 function slotDate(w, di){ return addDays(start(), w*7 + di); }
 function todaySlot(){
   const t = new Date(); t.setHours(0,0,0,0);
@@ -106,7 +108,7 @@ function renderToday(){
   const w = cur.w, day = DAYS[cur.d], date = slotDate(w, cur.d), ph = PH[w];
   const s = getSession(key(w, day.id));
   let h = '<div class="nav"><button class="round" data-act="prev" aria-label="Previous day">‹</button>'+
-    '<div class="mid"><div class="eyebrow">Week '+(w+1)+' · '+day.dow+' '+fmt(date)+'</div></div>'+
+    '<div class="mid"><div class="eyebrow">Week '+(w+1)+' · '+wday(date)+' '+fmt(date)+'</div></div>'+
     '<button class="round" data-act="next" aria-label="Next day">›</button></div>';
   h += '<div class="hero"><div><span class="pill '+ph.key+'">'+esc(ph.n)+'</span>'+(s && s.done ? ' <span class="pill done">✓ Done</span>' : '')+'</div>'+
     '<h2>'+esc(day.title)+'</h2>';
@@ -232,7 +234,7 @@ function renderPlan(){
   DAYS.forEach((d, di) => {
     const s = getSession(key(planWeek, d.id));
     const list = d.items ? itemsFor(d, planWeek).map(it => { const x = pick(it, planWeek); return '<li>'+esc(x.n)+' <span style="white-space:nowrap">· '+esc(x.d)+'</span></li>'; }).join("") : '';
-    h += '<div class="dayrow" data-go="'+di+'"><div><div class="d">'+d.dow+'</div><div class="small muted">'+fmt(slotDate(planWeek, di))+'</div></div>'+
+    h += '<div class="dayrow" data-go="'+di+'"><div><div class="d">'+wday(slotDate(planWeek, di))+'</div><div class="small muted">'+fmt(slotDate(planWeek, di))+'</div></div>'+
       '<div><b>'+esc(d.title)+'</b>'+(list ? '<ul>'+list+'</ul>' : '<div class="small muted">'+esc(d.sub)+'</div>')+'</div>'+
       '<div>'+(s && s.done ? '<span class="pill done">✓</span>' : '')+'</div></div>';
   });
@@ -337,7 +339,7 @@ function openSettings(){
   const sh = document.createElement("div"); sh.className = "sheet";
   sh.innerHTML = '<div class="panel stack">'+
     '<div style="display:flex;align-items:center"><h2 style="flex:1">Settings</h2><button class="round" data-x="1" aria-label="Close">✕</button></div>'+
-    '<div class="card"><h3>Program</h3><label class="f">Week 1 starts (Monday)<input class="in" type="date" id="sStart" value="'+esc(data.settings.startDate)+'"></label>'+
+    '<div class="card"><h3>Program</h3><label class="f">Week 1 starts<input class="in" type="date" id="sStart" value="'+esc(data.settings.startDate)+'"></label>'+
     '<p class="small muted" style="margin-top:8px">Program version '+esc(P.version)+'. It updates automatically when you open the app online.</p></div>'+
     '<div class="card"><h3>Sync</h3><p class="small muted" style="margin:4px 0 0">Your log is saved on this device. When online, it syncs to <b>log.json</b> in your private GitHub repo, so your phone and PC stay in step.</p>'+
     '<label class="f">GitHub username<input class="in" id="sOwner" autocapitalize="off" autocorrect="off" value="'+esc(cfg.owner)+'"></label>'+
@@ -429,8 +431,10 @@ async function syncNow(manual){
       else if(r.status === 404){ /* no file yet, or no access */ }
       else if(r.status === 403) throw new Error("The token doesn't have access to this repo.");
       else throw new Error("GitHub error "+r.status+". Will retry later.");
+      const prevStart = data.settings.startDate;
       const merged = merge(data, remote);
       data = merged; save("ppa-data", data);
+      if(data.settings.startDate !== prevStart){ cur = todaySlot(); planWeek = cur.w; render(); } // start date changed on another device
       if(remote && stable(remote) === stable(merged)){ break; }
       const body = {message:"Log update "+new Date().toISOString(), content:b64enc(JSON.stringify(merged, null, 1))};
       if(sha) body.sha = sha;

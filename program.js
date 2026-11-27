@@ -80,5 +80,5 @@ const DAYS = [
  {id:"sun", dow:"Sun", short:"Easy", optional:true, title:"Optional", sub:"Easy movement"}
 ];
 
-window.PROGRAM = {version:"2026-09-28.1", PH:PH, DOSE:DOSE, REST:REST, DAYS:DAYS};
+window.PROGRAM = {version:"2026-11-26.1", PH:PH, DOSE:DOSE, REST:REST, DAYS:DAYS};
 })();
