@@ -24,9 +24,9 @@ const NONE = [null,null,null,null];
 // n: one name, or a list of versions that alternate by week (8 entries = one per week)
 const DAYS = [
  {id:"mon", dow:"Mon", short:"Legs A", title:"Legs A", sub:"Squat & brace", knee:true,
-  focus:"From week 5 it opens with a fast cable rotation for bowling speed. Then squat strength plus the front-leg brace. The brace hold builds the stiff front leg you land on at delivery, without any impact.",
+  focus:"From week 5 it opens with a fast landmine rotation for bowling speed. Then squat strength plus the front-leg brace. The brace hold builds the stiff front leg you land on at delivery, without any impact.",
   items:[
-   {t:"speed", from:4, n:"Speed cable rotation, low to high", d:NONE.concat(["3×5/side","3×5/side","4×5/side","2×5/side"]), tip:"Cable at the lowest setting, side-on, light weight (about half your chop weight). Load your back hip, then rip the handle up and across as fast as you can: hips turn first, then chest, then arms. Bowling side first. If a rep slows down, the weight is too heavy."},
+   {t:"speed", from:4, n:"Landmine rotation, fast", d:NONE.concat(["3×5/side","3×5/side","4×5/side","2×5/side"]), tip:"Same movement as your Friday landmine rotation, but fast. Light load: empty bar or one small plate. Arms long, bar starts at one hip. Turn hips first, then chest, and swing the bar to the other hip in one quick move, then stop it there under control. Bowling side first. If a rep slows down, the load is too heavy."},
    {t:"power", from:4, n:"Step off a low box, stick on your front leg", d:NONE.concat(["3×4","3×5","4×4","3×3"]), tip:"6–12 in box. Step off, land on your front leg with a soft knee and freeze for 2 s. Skip it if the knee is above 3/10."},
    {t:"main", n:[{"n": "Landmine squat", "tip": "Hold the end of the bar at your chest, feet shoulder-width, and sit straight down between your heels. The bar's angle keeps you upright, which is easy on the knee."}, {"n": "Landmine squat", "tip": "Hold the end of the bar at your chest, feet shoulder-width, and sit straight down between your heels. The bar's angle keeps you upright, which is easy on the knee."}, {"n": "Landmine squat", "tip": "Hold the end of the bar at your chest, feet shoulder-width, and sit straight down between your heels. The bar's angle keeps you upright, which is easy on the knee."}, {"n": "Landmine squat", "tip": "Hold the end of the bar at your chest, feet shoulder-width, and sit straight down between your heels. The bar's angle keeps you upright, which is easy on the knee."}, {"n": "Barbell box squat", "tip": "Box at knee height or a little lower. Sit back to the box, pause for a moment, and drive up. Keep your shins fairly upright."}, {"n": "Barbell box squat", "tip": "Box at knee height or a little lower. Sit back to the box, pause for a moment, and drive up. Keep your shins fairly upright."}, {"n": "Barbell box squat", "tip": "Box at knee height or a little lower. Sit back to the box, pause for a moment, and drive up. Keep your shins fairly upright."}, {"n": "Barbell box squat", "tip": "Box at knee height or a little lower. Sit back to the box, pause for a moment, and drive up. Keep your shins fairly upright."}]},
    {t:"brace", n:["Front-leg brace hold, bodyweight","Front-leg brace hold, bodyweight","Front-leg brace hold, light DBs (15–25 lb)","Front-leg brace hold, bodyweight","Landmine front-leg brace hold","Front-leg brace hold, DBs","Landmine front-leg brace hold","Front-leg brace hold, DBs"], tip:"Stand in your delivery stride. Front leg straight like your bowling brace, but never locked back: squeeze the thigh hard so the kneecap lifts. Weight on the front foot, push the floor away, stay tall. Time is per leg; give the front leg an extra set."},
@@ -68,7 +68,7 @@ const DAYS = [
    {t:"acc", n:["Hip thrust on a bench","Glute bridge (barbell or DB)"], tip:"Squeeze the glutes at the top for 1 second."},
    {t:"acc", n:[{n:"Copenhagen plank, knee on bench",d:"3×15–20 s/side"},{n:"Side-lying adductor raise",d:"3×12/side"}], tip:"Inner-thigh strength keeps the front leg from caving in on landing."},
    {t:"acc", n:["Standing calf raise","Single-leg calf raise"]},
-   {t:"rot", n:["Landmine rotation, slow","Half-kneeling cable chop"], tip:"Turn from the hips, keep the arms long. Controlled now, faster from week 5. Reps per side."}
+   {t:"rot", n:["Landmine rotation, slow","Half-kneeling cable chop","Landmine rotation, slow","Half-kneeling cable chop","Landmine rotation, slow","Landmine rotation, slow","Landmine rotation, slow","Landmine rotation, slow"], tip:"Turn from the hips, keep the arms long. Controlled now, faster from week 5. Reps per side."}
   ]},
  {id:"sat", dow:"Sat", short:"Upper", title:"Upper Body", sub:"Size",
   focus:"Moderate weights, more reps. This day is about muscle size, plus a second, lighter bench session from week 5.",
@@ -84,5 +84,25 @@ const DAYS = [
  {id:"sun", dow:"Sun", short:"Easy", optional:true, title:"Optional", sub:"Easy movement"}
 ];
 
-window.PROGRAM = {version:"2026-12-04.1", PH:PH, DOSE:DOSE, REST:REST, DAYS:DAYS};
+const SEARCH = {
+  "Landmine rotation, fast": "explosive landmine rotation",
+  "Landmine rotation, slow": "landmine rotation exercise",
+  "Landmine rotational punch": "landmine rotational punch press",
+  "Step off a low box, stick on your front leg": "single leg drop landing stick exercise",
+  "Front-leg brace hold, bodyweight": "fast bowling front leg brace drill",
+  "Front-leg brace hold, light DBs (15–25 lb)": "fast bowling front leg brace drill",
+  "Front-leg brace hold, DBs": "fast bowling front leg brace drill",
+  "Landmine front-leg brace hold": "landmine split stance hold",
+  "Ski erg power pulls from your delivery stride": "ski erg technique power stroke",
+  "Ski erg intervals": "ski erg technique",
+  "Cable external rotation, elbow at side": "cable external rotation shoulder exercise",
+  "Side-lying DB external rotation": "side lying dumbbell external rotation",
+  "Slow step-down from a low box": "eccentric step down exercise knee",
+  "Landmine split squat, front-leg focus": "landmine split squat",
+  "Copenhagen plank, knee on bench": "copenhagen plank short lever",
+  "Hip thrust on a bench": "barbell hip thrust",
+  "Pull-up (band-assisted if needed)": "band assisted pull up"
+ };
+
+window.PROGRAM = {version:"2026-12-05.1", SEARCH:SEARCH, PH:PH, DOSE:DOSE, REST:REST, DAYS:DAYS};
 })();

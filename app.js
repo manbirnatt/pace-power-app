@@ -52,6 +52,12 @@ function restSecs(r){
   if(!m) return 0;
   return (+m[1]) * (m[3] === "min" ? 60 : 1);
 }
+function howQuery(name){ return (P.SEARCH && P.SEARCH[name]) || (name.replace(/(.*?)/g, "").replace(/,.*$/, "").trim() + " exercise form"); }
+function howLinks(name){
+  const q = encodeURIComponent(howQuery(name));
+  return '<div class="how"><a href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">▶ Watch videos</a>'+
+    '<a href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener">See photos</a></div>';
+}
 function itemsFor(day, w){ return (day.items || []).filter(it => !(it.from !== undefined && w < it.from) && !(it.to !== undefined && w > it.to)); }
 function key(w, dayId){ return "w"+w+"-"+dayId; }
 
@@ -136,6 +142,7 @@ function renderToday(){
       '<div class="meta">Target <b>'+esc(x.d)+'</b>'+(rest && rest !== "Built in" ? ' · Rest '+esc(rest) : '')+'</div>'+
       (lt ? '<div class="last">Last: '+esc(describeTop(lt.top, lt.unit))+'</div>' : '')+'</div></div>'+
       (x.tip ? '<details><summary>How to do it</summary><p>'+esc(x.tip)+'</p></details>' : '')+
+      howLinks(x.n)+
       '<div class="sets">';
     for(let k=0; k<n; k++){
       const st = ex && ex.sets && ex.sets[k] || {};
