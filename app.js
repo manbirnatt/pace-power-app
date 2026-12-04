@@ -52,7 +52,7 @@ function restSecs(r){
   if(!m) return 0;
   return (+m[1]) * (m[3] === "min" ? 60 : 1);
 }
-function itemsFor(day, w){ return (day.items || []).filter(it => !(it.from !== undefined && w < it.from)); }
+function itemsFor(day, w){ return (day.items || []).filter(it => !(it.from !== undefined && w < it.from) && !(it.to !== undefined && w > it.to)); }
 function key(w, dayId){ return "w"+w+"-"+dayId; }
 
 /* ---------- session data ---------- */
